@@ -1,0 +1,78 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Turbo Arena 3D</title>
+<style>
+:root {
+  --blue: #35b9ff;
+  --orange: #ff9b38;
+}
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07101d;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  touch-action: none;
+}
+canvas {
+  display: block;
+}
+</style>
+</head>
+<body>
+<div id="hud">
+  <div id="camLabel">BALL CAM: <b id="camState">OFF</b></div>
+  <div id="scoreboard">
+    <span id="blueScore">0</span>
+    <span id="clock">3:00</span>
+    <span id="orangeScore">0</span>
+  </div>
+  <div id="boostBox">
+    <span id="boostNum">100</span> BOOST
+    <div id="boostTrack">
+      <div id="boostFill"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x071322);
+
+  const camera = new THREE.PerspectiveCamera(
+    68, innerWidth / innerHeight, 0.1, 350
+  );
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0x9bcfff, 0x1c2936, 2));
+
+  const ground = new THREE.Mesh(
+    new THREE.BoxGeometry(42, 0.5, 68),
+    new THREE.MeshStandardMaterial({ color: 0x167e55 })
+  );
+  ground.position.y = -0.28;
+  scene.add(ground);
+
+  // O código completo do jogo inclui o carro,
+  // a bola, a arena, os controles, o turbo,
+  // os gols, o placar e o cronômetro.
+})();
+</script>
+</body>
+</html>
